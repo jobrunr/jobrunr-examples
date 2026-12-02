@@ -1,7 +1,7 @@
 plugins {
-    id("io.micronaut.application") version "5.0.2"
+    id("io.micronaut.application") version "5.1.0"
     id("com.gradleup.shadow") version "9.6.1"
-    id("io.micronaut.aot") version "5.0.2"
+    id("io.micronaut.aot") version "5.1.0"
 }
 
 version = "0.1"
@@ -15,17 +15,17 @@ repositories {
 
 dependencies {
     annotationProcessor("io.micronaut:micronaut-http-validation")
-    annotationProcessor("org.jobrunr:jobrunr-micronaut-annotations:9.0.0")
+    annotationProcessor("org.jobrunr:jobrunr-micronaut-annotations:9.1.0")
 
     implementation("io.micronaut:micronaut-jackson-databind")
-    implementation("org.jobrunr:jobrunr-micronaut-feature:9.0.0")
+    implementation("org.jobrunr:jobrunr-micronaut-feature:9.1.0")
 
     compileOnly("io.micronaut:micronaut-http-client")
 
     runtimeOnly("ch.qos.logback:logback-classic")
     runtimeOnly("org.yaml:snakeyaml")
 
-    testImplementation("org.jobrunr:jobrunr:9.0.0:test-fixtures")
+    testImplementation("org.jobrunr:jobrunr:9.1.0:test-fixtures")
 
     testImplementation("io.micronaut:micronaut-http-client")
     testImplementation("org.assertj:assertj-core:3.27.7")

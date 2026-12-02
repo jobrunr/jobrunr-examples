@@ -16,12 +16,12 @@ repositories {
 }
 
 dependencies {
-    implementation("org.jobrunr:jobrunr:9.0.0")
-    implementation("org.jobrunr:jobrunr-kotlin-support:9.0.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
-    implementation("ch.qos.logback:logback-classic:1.6.5")
+    implementation("org.jobrunr:jobrunr:9.1.0")
+    implementation("org.jobrunr:jobrunr-kotlin-support:9.1.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation("ch.qos.logback:logback-classic:1.6.8")
 
-    testImplementation("org.jobrunr:jobrunr:9.0.0:test-fixtures")
+    testImplementation("org.jobrunr:jobrunr:9.1.0:test-fixtures")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
