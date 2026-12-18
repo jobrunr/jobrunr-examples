@@ -38,7 +38,8 @@ jobrunr:
           sliding-execution-window:
             max-failures: 5
             executions: 10
-      "breaker-.+":
+      "breaker-regex":
+        pattern: breaker-.+
         backoff-period: PT30S
         failure-policy:
           sliding-time-window:
