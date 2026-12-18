@@ -15,17 +15,17 @@ repositories {
 
 dependencies {
     annotationProcessor("io.micronaut:micronaut-http-validation")
-    annotationProcessor("org.jobrunr:jobrunr-micronaut-annotations:9.1.0")
+    annotationProcessor("org.jobrunr:jobrunr-pro-micronaut-annotations:1.0.0-SNAPSHOT")
 
     implementation("io.micronaut:micronaut-jackson-databind")
-    implementation("org.jobrunr:jobrunr-micronaut-feature:9.1.0")
+    implementation("org.jobrunr:jobrunr-pro-micronaut-feature:1.0.0-SNAPSHOT")
 
     compileOnly("io.micronaut:micronaut-http-client")
 
     runtimeOnly("ch.qos.logback:logback-classic")
     runtimeOnly("org.yaml:snakeyaml")
 
-    testImplementation("org.jobrunr:jobrunr:9.1.0:test-fixtures")
+    testImplementation("org.jobrunr:jobrunr-pro:1.0.0-SNAPSHOT:test-fixtures")
 
     testImplementation("io.micronaut:micronaut-http-client")
     testImplementation("org.assertj:assertj-core:3.27.7")

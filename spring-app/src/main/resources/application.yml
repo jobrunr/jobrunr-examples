@@ -1,0 +1,46 @@
+demo:
+  circuit-breaker:
+    enabled: true
+
+jobrunr:
+  license-key: ${JOBRUNR_PRO_LICENSE:}
+  background-job-server:
+    enabled: true
+    worker-count: 4
+  dashboard:
+    enabled: true
+  database:
+    type: mem
+  queues:
+    names: HighPrioQueue,Default,LowPrioQueue
+    default-queue-name: Default
+  jobs:
+    circuit-breakers:
+      default-circuit-breaker:
+        exceptions:
+          - java.lang.IllegalAccessException
+        failure-policy:
+          consecutive:
+            max-consecutive-failures: 5
+      my-circuit-breaker:
+        exceptions:
+          - java.lang.RuntimeException
+        backoff-period: PT1M
+        failure-policy:
+          sliding-time-window:
+            max-failures: 10
+            time-period: PT2M
+      io-breaker:
+        exceptions:
+          - java.io.IOException
+        backoff-period: PT30S
+        failure-policy:
+          sliding-execution-window:
+            max-failures: 5
+            executions: 10
+      "breaker-.+":
+        backoff-period: PT30S
+        failure-policy:
+          sliding-time-window:
+            max-failures: 5
+            time-period: PT2M

@@ -21,6 +21,7 @@ import static org.jobrunr.jobs.RecurringJobAssert.assertThat;
 @MicronautTest
 @Property(name = "jobrunr.background-job-server.enabled", value = "false")
 @Property(name = "jobrunr.dashboard.enabled", value = "false")
+@Property(name = "demo.circuit-breaker.enabled", value = "false")
 class MicronautAppTest {
 
     @Inject
@@ -32,11 +33,7 @@ class MicronautAppTest {
 
     @Test
     void recurringJobIsCreatedAfterStartup() {
-        RecurringJob recurringJob = storageProvider.getRecurringJobs()
-                .stream()
-                .filter(rj -> "weekly-digest".equals(rj.getId()))
-                .findFirst()
-                .orElseThrow();
+        RecurringJob recurringJob = storageProvider.getRecurringJobById("weekly-digest");
 
         assertThat(recurringJob)
                 .hasId("weekly-digest")

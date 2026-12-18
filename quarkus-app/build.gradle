@@ -12,9 +12,10 @@ dependencies {
     implementation platform('io.quarkus:quarkus-bom:4.0.1')
     implementation 'io.quarkus:quarkus-rest-jackson'
     implementation 'io.quarkus:quarkus-arc'
-    implementation 'org.jobrunr:quarkus-jobrunr:9.1.0'
+    implementation 'org.jobrunr:quarkus-jobrunr-pro:1.0.0-SNAPSHOT'
+    implementation 'io.quarkus:quarkus-config-yaml'
 
-    testImplementation 'org.jobrunr:jobrunr:9.1.0:test-fixtures'
+    testImplementation 'org.jobrunr:jobrunr-pro:1.0.0-SNAPSHOT:test-fixtures'
 
     testImplementation 'io.quarkus:quarkus-junit'
     testImplementation 'io.rest-assured:rest-assured'

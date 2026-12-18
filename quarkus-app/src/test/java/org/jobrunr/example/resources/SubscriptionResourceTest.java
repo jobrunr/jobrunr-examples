@@ -29,18 +29,15 @@ class SubscriptionResourceTest {
         public Map<String, String> getConfigOverrides() {
             return Map.of(
                     "quarkus.jobrunr.background-job-server.enabled", "false",
-                    "quarkus.jobrunr.dashboard.enabled", "false"
+                    "quarkus.jobrunr.dashboard.enabled", "false",
+                    "demo.circuit-breaker.enabled", "false"
             );
         }
     }
 
     @Test
     void recurringJobIsCreatedAfterStartup() {
-        RecurringJob recurringJob = storageProvider.getRecurringJobs()
-                .stream()
-                .filter(rj -> "weekly-digest".equals(rj.getId()))
-                .findFirst()
-                .orElseThrow();
+        RecurringJob recurringJob = storageProvider.getRecurringJobById("weekly-digest");
 
         assertThat(recurringJob)
                 .hasId("weekly-digest")

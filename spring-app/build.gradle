@@ -14,14 +14,15 @@ java {
 }
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'org.jobrunr:jobrunr-spring-boot-4-starter:9.1.0'
+    implementation 'org.jobrunr:jobrunr-pro-spring-boot-4-starter:1.0.0-SNAPSHOT'
 
-    testImplementation 'org.jobrunr:jobrunr:9.1.0:test-fixtures'
+    testImplementation 'org.jobrunr:jobrunr-pro:1.0.0-SNAPSHOT:test-fixtures'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 }

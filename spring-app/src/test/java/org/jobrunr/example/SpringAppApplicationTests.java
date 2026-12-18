@@ -20,7 +20,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
         "jobrunr.background-job-server.enabled=false",
-        "jobrunr.dashboard.enabled=false"
+        "jobrunr.dashboard.enabled=false",
+        "demo.circuit-breaker.enabled=false"
 })
 @AutoConfigureMockMvc
 class SpringAppApplicationTests {
@@ -33,11 +34,7 @@ class SpringAppApplicationTests {
 
     @Test
     void recurringJobIsCreatedAfterStartup() {
-        RecurringJob recurringJob = storageProvider.getRecurringJobs()
-                .stream()
-                .filter(rj -> "weekly-digest".equals(rj.getId()))
-                .findFirst()
-                .orElseThrow();
+        RecurringJob recurringJob = storageProvider.getRecurringJobById("weekly-digest");
 
         assertThat(recurringJob)
                 .hasId("weekly-digest")
